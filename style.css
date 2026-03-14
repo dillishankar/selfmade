@@ -1,0 +1,597 @@
+/* 1. ROOT & GLOBAL STYLES */
+:root {
+    --gold: #D4AF37;
+    --black: #1a1a1a;
+    --white: #ffffff;
+    --light-grey: #f9f9f9;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--black);
+    overflow-x: hidden;
+    background-color: var(--white);
+}
+
+h1,
+h2,
+h3,
+.shop-name {
+    font-family: 'Playfair Display', serif;
+}
+
+/* 2. HERO SECTION */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+}
+
+.video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    /* Darker for better text readability */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: var(--white);
+    padding: 0 20px;
+}
+
+.shop-name {
+    font-size: 4.5rem;
+    letter-spacing: 10px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.5);
+    /* Makes title pop */
+}
+
+.gold-divider {
+    height: 2px;
+    width: 80px;
+    background: var(--gold);
+    margin: 0 auto 25px auto;
+}
+
+.tagline {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.btn-gold {
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    color: #000 !important;
+    font-weight: 600;
+}
+
+.btn-outline-light:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #000 !important;
+}
+
+/* Container for the logo */
+.hero-logo-container {
+    max-width: 450px;
+    /* Adjust based on your logo's width */
+    margin: 0 auto 15px auto;
+}
+
+/* The actual logo image */
+.hero-logo {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    /* This adds a subtle glow so the logo is readable over the video */
+    filter: drop-shadow(0px 4px 15px rgba(0, 0, 0, 0.5));
+}
+
+/* Responsive adjustment for Mobile */
+@media (max-width: 768px) {
+    .hero-logo-container {
+        max-width: 280px;
+        /* Smaller for mobile screens */
+    }
+}
+
+.fashion-ticker {
+    background-color: #1a1a1a;
+    padding: 20px 0;
+    overflow: hidden;
+    /* Hides the items outside the screen */
+    width: 100%;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+.ticker-wrap {
+    display: flex;
+    width: max-content;
+    /* Vital: Allows the container to be as wide as the items */
+    animation: tickerScroll 25s linear infinite;
+}
+
+.ticker-item {
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    padding-right: 50px;
+    /* Space between the logo and the next text */
+    white-space: nowrap;
+}
+
+.ticker-logo {
+    height: 1.4rem;
+    width: auto;
+    margin-left: 50px;
+    /* Space between text and logo */
+    object-fit: contain;
+}
+
+/* The Animation */
+@keyframes tickerScroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        /* We move exactly half the width of the doubled content */
+        transform: translateX(-50%);
+    }
+}
+
+/* Pause on hover (Optional, but looks premium) */
+.fashion-ticker:hover .ticker-wrap {
+    animation-play-state: paused;
+}
+
+/* 3. SECTION GENERAL STYLES */
+.section-padding {
+    padding: 100px 0;
+}
+
+.section-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 2.2rem;
+    color: var(--black);
+    margin-bottom: 10px;
+}
+
+.gold-underline {
+    height: 2px;
+    width: 50px;
+    background-color: var(--gold);
+    margin: 0 auto 45px auto;
+}
+
+.lead-text {
+    font-weight: 300;
+    line-height: 1.8;
+    color: #555;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* 4. INTERIOR MARQUEE (The Experience) */
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+    background: #fff;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: scrollLoop 30s linear infinite;
+}
+
+.marquee-item {
+    width: 300px;
+    height: 400px;
+    margin: 0 12px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.marquee-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes scrollLoop {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+/* 5. COLLECTION SECTION (Portrait Image Style) */
+.reel-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.reel-card {
+    position: relative;
+    width: 100%;
+    /* Standard Portrait Aspect Ratio */
+    aspect-ratio: 9 / 16;
+    border-radius: 15px;
+    /* Slightly softer corners for premium look */
+    overflow: hidden;
+    background-color: #f0f0f0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: 15px;
+}
+
+.reel-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* This is crucial: it prevents stretching */
+    display: block;
+    transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.img-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.1));
+    pointer-events: none;
+}
+
+.reel-card:hover .reel-img {
+    transform: scale(1.05);
+}
+
+.reel-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--black);
+    margin: 0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* 6. CONTACT & FOOTER SECTION */
+.footer-section {
+    background-color: var(--white);
+    padding-top: 50px;
+}
+
+.contact-icon-circle {
+    width: 70px;
+    height: 70px;
+    border: 1px solid #eaeaea;
+    /* Light border instead of heavy line */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px auto;
+    font-size: 1.6rem;
+    color: var(--gold);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #fff;
+}
+
+.contact-link {
+    text-decoration: none !important;
+    /* Forces removal of the bottom line */
+    display: inline-block;
+}
+
+.contact-link:hover .contact-icon-circle {
+    background-color: var(--gold);
+    color: #fff;
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+    border-color: var(--gold);
+}
+
+.contact-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--black);
+    display: block;
+}
+
+/* Footer Bottom Bar */
+.footer-bottom {
+    padding: 40px 0;
+}
+
+.footer-line {
+    height: 1px;
+    width: 100%;
+    background: #eee;
+    margin-bottom: 25px;
+}
+
+.copyright-text {
+    font-size: 0.75rem;
+    color: #888;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* Floating WA - Perfectly Aligned and Clean */
+.floating-wa {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--gold);
+    color: #000;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    z-index: 9999;
+    text-decoration: none !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+}
+
+.floating-wa:hover {
+    transform: scale(1.1);
+    background: #000;
+    color: var(--gold);
+}
+
+/* Premium Floating WhatsApp - Outline Style */
+.floating-wa {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: var(--gold);
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+    z-index: 1000;
+    transition: all 0.3s ease;
+
+    /* REMOVES THE UNDERLINE */
+    text-decoration: none !important;
+    border: none !important;
+    outline: none !important;
+}
+
+/* Ensure the icon itself has no underline */
+.floating-wa i {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    display: inline-block;
+}
+
+.floating-wa:hover {
+    background: #000;
+    color: var(--gold);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* 8. MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+    .shop-name {
+        font-size: 2.5rem;
+        letter-spacing: 5px;
+    }
+
+    .section-padding {
+        padding: 60px 0;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .marquee-item {
+        width: 240px;
+        height: 320px;
+    }
+
+    .reel-title {
+        font-size: 0.9rem;
+    }
+}
+
+.custom-navbar {
+    background-color: #ffffff;
+    padding: 12px 0;
+    /* Vertical padding */
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Position the button absolutely so it doesn't push the logo */
+.menu-toggle-btn {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 10;
+}
+
+.nav-brand-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.nav-logo {
+    height: 55px;
+    /* Boosted height for clarity */
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Mobile Tweak */
+@media (max-width: 768px) {
+    .nav-logo {
+        height: 40px;
+        /* Adjust for smaller mobile headers */
+    }
+
+    .menu-toggle-btn {
+        left: 15px;
+    }
+}
+
+/* Hamburger Icon styling */
+.menu-toggle-btn {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+}
+
+.hamburger-line {
+    width: 30px;
+    height: 2px;
+    background-color: var(--gold);
+    transition: 0.3s;
+}
+
+.hamburger-line.short {
+    width: 20px;
+}
+
+/* Sidebar Styling */
+.custom-sidebar {
+    background-color: #ffffff;
+    /* White background like your image */
+    width: 300px !important;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    text-decoration: none !important;
+    color: #333;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    border-bottom: 1px solid #f4f4f4;
+    transition: 0.3s;
+}
+
+.menu-item i {
+    width: 30px;
+    font-size: 1.2rem;
+    color: #555;
+    margin-right: 15px;
+}
+
+.menu-item:hover {
+    background-color: #f9f9f9;
+    color: #000;
+}
+
+.sidebar-footer {
+    padding: 30px 25px;
+    margin-top: auto;
+}
+
+.sidebar-footer p {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+/* Close button color */
+.btn-close-white {
+    filter: invert(1) grayscale(100%) brightness(0);
+    /* Makes it black */
+}
+
+
+/* Premium Sidebar Adjustments */
+.custom-sidebar {
+    border-right: 1px solid var(--gold);
+    /* Subtle gold accent on the edge */
+}
+
+.menu-item:hover i {
+    color: var(--gold);
+    /* Icons turn gold on hover */
+    transform: scale(1.1);
+    transition: 0.3s;
+}
+
+.btn-close:focus {
+    box-shadow: none;
+    /* Removes the blue glow when clicking close */
+}
